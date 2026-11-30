@@ -219,9 +219,9 @@ chmod +x deploy.sh
 入口：**任务详情 → 会话 → 审核 Review**。
 
 核心流程图：
-![[Pasted image 20261027154621.png]]
+![Pasted image 20261027154621.png](docs/images/Pasted%20image%2020261027154621.png)
 
-![[Pasted image 20261027155130.png]]
+![Pasted image 20261027155130.png](docs/images/Pasted%20image%2020261027155130.png)
 
 功能截图：
 
@@ -242,7 +242,7 @@ chmod +x deploy.sh
 入口：**任务详情 → 发现 / 复测 / 报告**，以及 **系统 → Agent → 触发器**。
 
 核心流程图（以痕迹清理举例）：
-![[Pasted image 20261129223114.png]]
+![Pasted image 20261129223114.png](docs/images/Pasted%20image%2020261129223114.png)
 
 功能截图：
 ![Finding 显式派发后的痕迹清理计划与人工确认](docs/使用手册/images/Pasted%20image%2020261105084608.png)
@@ -270,7 +270,7 @@ Guard 在工具执行前按规则匹配，可选交模型判定，必要时转�
 
 - **两条模型链路**：无规则命中的全局 LLM 判官默认关闭；模型失败/超时/非法输出固定转人工，不再使用 `fail_action` 自动放行或拦截。`judge` 使用规则自己的 `fallback_action`，仅在 judge 未启用/未接线时生效。ask 规则模型预审由 `llm_judge_pre_ask_enabled` 单独控制，默认关闭，审批来源可区分 `rule:judge` 与 `rule+judge-preask`。
 
-![[Pasted image 20261129223240.png]]
+![Pasted image 20261129223240.png](docs/images/Pasted%20image%2020261129223240.png)
 
 #### 3.1.2 规则范围与接入
 
@@ -280,7 +280,7 @@ Guard 在工具执行前按规则匹配，可选交模型判定，必要时转�
 - **Goals 接线与基础加固**：`set_goals`、`set_constraints`、`add_task_scope` 已接入任务 Guard；常规 Agent 文件工具限制在任务工作目录，`python_interpreter` 只接受符合约定的可执行绝对路径。
 
 mcp调用相关流程：
-![[Pasted image 20261129223326.png]]
+![Pasted image 20261129223326.png](docs/images/Pasted%20image%2020261129223326.png)
 
 #### 3.1.3 冻结范围与逻辑身份
 
@@ -324,7 +324,7 @@ OpenSandbox 需要部署注入或 UI 显式配置。裸二进制或无部署注�
 | Skill | 使用签名 digest 覆盖的不可变内容快照，执行期不回读宿主文件 |
 | 自定义工具 | 支持声明式 command、script、HTTP customtool，按固定声明与批准集装配 |
 | 浏览器 | Playwright/Chromium 当前不在支持范围 |
-![[Pasted image 20261129223418.png]]
+![Pasted image 20261129223418.png](docs/images/Pasted%20image%2020261129223418.png)
 #### 3.2.2 工作区、网络与生命周期
 
 - **网络基线**：bridge + Egress `default-deny`，只放行当前 scope 明确授权的目标；无任务会话使用无 ALLOW 的 default-deny 策略。生产模式还要求私有 Traffic 上游可用。
@@ -353,8 +353,6 @@ OpenSandbox 需要部署注入或 UI 显式配置。裸二进制或无部署注�
 
 2026-11-27 的 P5 真实验收已完成 16 个去重场景、171 条指标及 3×50 完整 Bundle 测试，结果为 PASS。验收通过不会自动开启生产 enforce。
 
-证据：[P5 验收报告](dev/opensandbox/opensandbox_p5_acceptance_20261127.md) · [P4 验收报告](dev/opensandbox/opensandbox_p4_acceptance_20261126.md) · [OpenSandbox 综合报告](dev/opensandbox/artex_opensandbox_secondary_development_report_20261127.md)。
-
 #### 3.2.5 Traffic 安全与隐私
 
 公告代理地址行为不变；Sandbox/Egress 使用独立的私有 MITM 入口：
@@ -379,7 +377,7 @@ OpenSandbox 需要部署注入或 UI 显式配置。裸二进制或无部署注�
 - 顶部提供任务过滤条与 DSL 搜索；无 IP 的应用、接口归入可折叠的“其他资产”。
 - 主机行内展开域名与主机 KV、凭据、服务明细和关联 Finding，支持批量删除。
 - 资产页集成任务管理抽屉，可按状态搜索、暂停/继续或删除任务，删除时可选连带清理名下资产。
-![[Pasted image 20261130220622.png]]
+![Pasted image 20261130220622.png](docs/images/Pasted%20image%2020261130220622.png)
 #### 4.1.1 服务指纹与主机投影
 
 - `open_ports` 支持保存 `product`、`version` 等指纹；同端口合并时优先保留带指纹的数据。
